@@ -53,9 +53,10 @@ TEAM="$(security cms -D -i "$PROFILE" | plutil -extract TeamIdentifier.0 raw -)"
 cp Resources/RCSimBridge.entitlements "$ENT"
 /usr/libexec/PlistBuddy -c "Add :com.apple.application-identifier string $TEAM.$BUNDLE_ID" "$ENT"
 /usr/libexec/PlistBuddy -c "Add :com.apple.developer.team-identifier string $TEAM" "$ENT"
-for binary in "$APP/Contents/MacOS/rcsim" "$APP"; do
-    codesign --force --timestamp --options runtime --entitlements "$ENT" --sign "$SIGN_IDENTITY" "$binary"
-done
+# A bare helper tool has no profile of its own, so macOS kills it if it claims the
+# restricted entitlement. Only the app publishes the joystick; rcsim keeps list/monitor.
+codesign --force --timestamp --options runtime --sign "$SIGN_IDENTITY" "$APP/Contents/MacOS/rcsim"
+codesign --force --timestamp --options runtime --entitlements "$ENT" --sign "$SIGN_IDENTITY" "$APP"
 codesign --verify --deep --strict --verbose=2 "$APP"
 
 if [ -n "${NOTARY_PROFILE:-}" ]; then

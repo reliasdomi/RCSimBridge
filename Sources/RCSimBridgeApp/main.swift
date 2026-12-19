@@ -54,6 +54,7 @@ final class Bridge {
             joystick = try VirtualJoystick()
         } catch {
             joystickError = "\(error)"
+            FileHandle.standardError.write(Data("RCSimBridge: joystick unavailable: \(error)\n".utf8))
         }
         let joystick = joystick
         let mappingBox = mappingBox
@@ -67,6 +68,7 @@ final class Bridge {
         self.reader = reader
         Task {
             await joystick?.activate()
+            if joystick != nil { FileHandle.standardError.write(Data("RCSimBridge: virtual joystick active\n".utf8)) }
             reader.start()
         }
     }

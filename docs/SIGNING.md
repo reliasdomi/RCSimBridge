@@ -1,9 +1,21 @@
 # Signing and the virtual HID entitlement
 
 macOS only creates a CoreHID virtual device for apps signed with the
-`com.apple.developer.hid.virtual.device` entitlement. Apple grants it on request. There is no
-development variant, so an ad-hoc or plain Developer ID build gets `nil` from `HIDVirtualDevice(properties:)`
-and the app reports "macOS refused to create the virtual joystick".
+`com.apple.developer.hid.virtual.device` entitlement. An ad-hoc or plain Developer ID build gets `nil`
+from `HIDVirtualDevice(properties:)` and the app reports "macOS refused to create the virtual joystick".
+
+Distribution needs Apple's approval (see below). For local testing, any paid team can enable the
+**HID Virtual Device (development)** capability on its App ID with no review: register your Mac as a
+device, make a *macOS App Development* profile for the App ID, and build with
+
+```sh
+SIGN_IDENTITY="Apple Development: you@example.com (XXXXXXXXXX)" \
+PROFILE=path/to/Development.provisionprofile scripts/build-app.sh
+```
+
+That build runs only on the Macs in the profile. Only the app claims the entitlement: the bundled
+`rcsim` tool has no profile of its own, so macOS would kill it, and it keeps `list` and `monitor`.
+The device shows `Transport = Virtual` in `hidutil list` even though the app asks for USB.
 
 Without the entitlement you can still build and run everything else: `swift test`, `rcsim list`,
 `rcsim monitor`, and the menu bar app's stick preview.
