@@ -23,7 +23,7 @@ The virtual device is a generic HID joystick, so any simulator that accepts an F
 
 | Simulator | macOS | Status |
 |---|---|---|
-| Uncrashed | Steam | ❓ Testing |
+| Uncrashed | Steam | ✅ Detected, sticks move in game (RC-N1, macOS, dev-signed build) |
 | Liftoff | Steam | ❓ |
 | VelociDrone | Native | ❓ |
 | DRL Simulator | Steam | ❓ |
