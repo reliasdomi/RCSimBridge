@@ -14,7 +14,7 @@ RCSimBridge es una app pequeña de la barra de menú que convierte el control **
 
 ## Cómo usarlo
 
-1. Descarga `RCSimBridge.dmg` de [Releases](../../releases) y arrastra la app a **Aplicaciones**.
+1. Todavía no hay una descarga lista. Por ahora compila la app con `scripts/build-app.sh`, fírmala según [docs/SIGNING.md](docs/SIGNING.md) (sin el permiso no hay joystick) y arrastra `dist/RCSimBridge.app` a **Aplicaciones**.
 2. Conecta el control a la Mac con un cable USB-C **de datos** por el puerto **de abajo** (entre los soportes de las palancas), no el de arriba que va al celular.
 3. Enciende el control. No hace falta encender el dron.
 4. Abre RCSimBridge. El ícono se rellena cuando detecta el control y las palancas se mueven en la vista previa.

@@ -15,7 +15,7 @@ RCSimBridge is a tiny menu bar app that turns a **DJI RC-N1** remote (the one th
 
 ## Quick start
 
-1. Download `RCSimBridge.dmg` from [Releases](../../releases) and drag the app to **Applications**.
+1. There is no ready-made download yet. Build the app with `scripts/build-app.sh`, sign it as described in [docs/SIGNING.md](docs/SIGNING.md) (without the entitlement there is no joystick), and drag `dist/RCSimBridge.app` to **Applications**.
 2. Connect the remote to your Mac with a **data** USB-C cable using the port on the **bottom** of the remote (between the stick holders), not the one on top that goes to the phone.
 3. Switch the remote on. You don't need to turn on the drone.
 4. Open RCSimBridge. The menu bar icon fills in when the remote is connected, and the sticks move in the preview.
